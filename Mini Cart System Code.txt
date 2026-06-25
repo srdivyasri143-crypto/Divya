@@ -1,0 +1,267 @@
+import React, { useState } from "react";
+
+function App() {
+  const [employees, setEmployees] = useState([
+    {
+      id: 1,
+      name: "Ruppa Srivarshini",
+      department: "Human Resources",
+      leaveType: "Casual Leave",
+      days: 2,
+      status: "Approved",
+    },
+  ]);
+
+  const [form, setForm] = useState({
+    name: "",
+    department: "",
+    leaveType: "Casual Leave",
+    days: "",
+  });
+
+  const addLeave = (e) => {
+    e.preventDefault();
+
+    const newLeave = {
+      id: Date.now(),
+      ...form,
+      status: "Pending",
+    };
+
+    setEmployees([...employees, newLeave]);
+
+    setForm({
+      name: "",
+      department: "",
+      leaveType: "Casual Leave",
+      days: "",
+    });
+  };
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background:
+          "linear-gradient(135deg,#d4fc79,#96e6a1)",
+        padding: "30px",
+        fontFamily: "Segoe UI",
+      }}
+    >
+      <h1
+        style={{
+          textAlign: "center",
+          color: "#0b6e4f",
+          marginBottom: "20px",
+        }}
+      >
+        🌿 Employee Leave Management Portal
+      </h1>
+
+      <div
+        style={{
+          display: "flex",
+          gap: "20px",
+          justifyContent: "center",
+          marginBottom: "20px",
+          flexWrap: "wrap",
+        }}
+      >
+        <div
+          style={{
+            background: "white",
+            padding: "20px",
+            borderRadius: "15px",
+            width: "220px",
+            textAlign: "center",
+          }}
+        >
+          <h2>{employees.length}</h2>
+          <p>Total Requests</p>
+        </div>
+
+        <div
+          style={{
+            background: "white",
+            padding: "20px",
+            borderRadius: "15px",
+            width: "220px",
+            textAlign: "center",
+          }}
+        >
+          <h2>
+            {
+              employees.filter(
+                (e) => e.status === "Approved"
+              ).length
+            }
+          </h2>
+          <p>Approved Leaves</p>
+        </div>
+      </div>
+
+      <div
+        style={{
+          background: "white",
+          padding: "25px",
+          borderRadius: "20px",
+          marginBottom: "20px",
+        }}
+      >
+        <h2 style={{ color: "#0b6e4f" }}>
+          Apply Leave
+        </h2>
+
+        <form onSubmit={addLeave}>
+          <input
+            type="text"
+            placeholder="Employee Name"
+            value={form.name}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                name: e.target.value,
+              })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <input
+            type="text"
+            placeholder="Department"
+            value={form.department}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                department: e.target.value,
+              })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <select
+            value={form.leaveType}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                leaveType: e.target.value,
+              })
+            }
+            style={inputStyle}
+          >
+            <option>Casual Leave</option>
+            <option>Sick Leave</option>
+            <option>Annual Leave</option>
+            <option>Emergency Leave</option>
+          </select>
+
+          <input
+            type="number"
+            placeholder="Number of Days"
+            value={form.days}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                days: e.target.value,
+              })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <button
+            style={{
+              background: "#0b6e4f",
+              color: "white",
+              padding: "12px",
+              border: "none",
+              borderRadius: "10px",
+              width: "100%",
+              cursor: "pointer",
+              fontSize: "16px",
+            }}
+          >
+            Submit Leave Request
+          </button>
+        </form>
+      </div>
+
+      <div
+        style={{
+          background: "white",
+          padding: "25px",
+          borderRadius: "20px",
+        }}
+      >
+        <h2 style={{ color: "#0b6e4f" }}>
+          Leave History
+        </h2>
+
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+          }}
+        >
+          <thead>
+            <tr style={{ background: "#0b6e4f" }}>
+              <th style={th}>Name</th>
+              <th style={th}>Department</th>
+              <th style={th}>Leave Type</th>
+              <th style={th}>Days</th>
+              <th style={th}>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {employees.map((emp) => (
+              <tr key={emp.id}>
+                <td style={td}>{emp.name}</td>
+                <td style={td}>{emp.department}</td>
+                <td style={td}>{emp.leaveType}</td>
+                <td style={td}>{emp.days}</td>
+                <td style={td}>
+                  <span
+                    style={{
+                      background:
+                        emp.status === "Approved"
+                          ? "#d4edda"
+                          : "#fff3cd",
+                      padding: "6px 12px",
+                      borderRadius: "20px",
+                    }}
+                  >
+                    {emp.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+const inputStyle = {
+  width: "100%",
+  padding: "12px",
+  marginBottom: "12px",
+  border: "1px solid #ccc",
+  borderRadius: "10px",
+};
+
+const th = {
+  color: "white",
+  padding: "12px",
+};
+
+const td = {
+  padding: "12px",
+  textAlign: "center",
+  borderBottom: "1px solid #ddd",
+};
+
+export default App;
